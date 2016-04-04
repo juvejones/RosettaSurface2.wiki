@@ -86,8 +86,11 @@ Rosetta3 provides a convenient way to build the peptide PDB from sequence file (
 3. Save only `peptide2.pdb` to `peptide_shifted.pdb`
 4. Combine the shifted peptide and the surface 
     `grep ATOM peptide_shifted.pdb > combine.pdb`
+    
     `echo TER >> combine.pdb`
+    
     `cat surface.pdb >> combine.pdb`
+    
     `echo TER >> combine.pdb`
 5. In Rosetta convention, the sequence is named by a four-letter code similar to standard PDB. Therefore, rename `combine.pdb` to `t000.pdb`.
 
