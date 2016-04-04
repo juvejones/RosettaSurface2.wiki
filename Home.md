@@ -63,7 +63,7 @@ Same thing for Oxygen and Hydrogen in OH residue, which is different from what w
 _Set the parameter for identify surface unit cell:_
 Three lines are need to tell RS the positions of the three lattice points, A, B, and C. So one needs to find the three atoms which are aligned on the surface in such way:
 
-![alt text](http://i.imgur.com/0jLrJFy.png?1)
+![alt text](http://i.imgur.com/crbnzVE.png?1)
 
 An example is provided in `/master/input_files/surface.pdb`.
  
