@@ -65,6 +65,20 @@ Three lines are need to tell RS the positions of the three lattice points, A, B,
 
 <img src="http://i.imgur.com/crbnzVE.png?1" width = 313>
 
+So A, B, C represent three identical points on three unit cell along the surface.
+
+Copy the entire lines of the found three atoms (preferably Ca) from the HETATM section and paste them directly at the end of the surface PDB. Change the first column from HETATM to SURFA0, SURFA1, SURFA2. 
+
+Now the `surface.pdb` should have lines with HETATM and three lines at the end.
 An example is provided in `/master/input_files/surface.pdb`.
  
-### Peptide PDB  
+### Peptide PDB
+Rosetta3 provides a convenient way to build the peptide PDB from sequence file (.fasta). The utility is called BuildPeptide (https://www.rosettacommons.org/manuals/archive/rosetta3.4_user_guide/d1/d25/_build_peptide.html). You are also free to use other tools to build `peptide1.pdb`.
+
+1. Delete the side chain and keep only the backbone by the following command:
+`egrep 'C | N | CA | O | CB' peptide1.pdb > peptide2.pdb`
+2. If there is phosphorylation serine, change the amino acid residue name from SER to SEP.
+
+### Combine the PDB files
+
+
