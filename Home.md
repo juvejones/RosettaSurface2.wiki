@@ -78,6 +78,7 @@ Rosetta3 provides a convenient way to build the peptide PDB from sequence file (
 1. Delete the side chain and keep only the backbone by the following command:
 
 `egrep 'C | N | CA | O | CB' peptide1.pdb > peptide2.pdb`
+
 2. If there is phosphorylation serine, change the amino acid residue name from SER to SEP.
 
 ### Combine the PDB files
@@ -95,10 +96,14 @@ echo TER >> combine.pdb
 
 ## Setting up RosettaSurface running files
 Besides PDB, you need the following files to run RS:
+
 1. `/input_files/t000_.fasta`. The underscore _ specifies which chain (t000A.fasta). Usually it is not specified. For SEP residue, there should be dot `.` after letter S.
+
 2. Fragment files `/input_files/aat000_03_05.200_v1_3` and `/input_files/aat000_09_05.200_v1_3`. The 3-mer and 9-mer fragment files are used by RS to pick the reference structures from database according to 3-mer and 9-mer amino acid sequences.
+
 3. The regions file `/input_files/t000.regions`. For a n-mer, the file should be like 
     1     n-1 (five spaces between 1 and n-1)
+
 4. The resfile `/input_files/t000.resfile`. It lists the amino acid id and their classification.
 
 **Note on generating fragment files:**
