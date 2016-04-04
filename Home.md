@@ -76,9 +76,18 @@ An example is provided in `/master/input_files/surface.pdb`.
 Rosetta3 provides a convenient way to build the peptide PDB from sequence file (.fasta). The utility is called BuildPeptide (https://www.rosettacommons.org/manuals/archive/rosetta3.4_user_guide/d1/d25/_build_peptide.html). You are also free to use other tools to build `peptide1.pdb`.
 
 1. Delete the side chain and keep only the backbone by the following command:
+
 `egrep 'C | N | CA | O | CB' peptide1.pdb > peptide2.pdb`
 2. If there is phosphorylation serine, change the amino acid residue name from SER to SEP.
 
 ### Combine the PDB files
-
+1. Import `peptide2.pdb` and `surface.pdb` into VMD.
+2. Move the peptide close to the center of the surface in parallel and translate the peptide about 10 nm away from the surface.
+3. Save only `peptide2.pdb` to `peptide_shifted.pdb`
+4. Combine the shifted peptide and the surface 
+    `grep ATOM peptide_shifted.pdb > combine.pdb`
+    `echo TER >> combine.pdb`
+    `cat surface.pdb >> combine.pdb`
+    `echo TER >> combine.pdb`
+5. In Rosetta convention, the sequence is named by a four-letter code similar to standard PDB. Therefore, rename `combine.pdb` to `t000.pdb`.
 
