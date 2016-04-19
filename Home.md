@@ -1,7 +1,7 @@
 RosettaSurface2 - Manual
 ========================
 
-Author: ___Weilong Zhao, University of Akron___
+Author: ___Weilong Zhao___
 
 Last commit: ___04/18/2016___
 
